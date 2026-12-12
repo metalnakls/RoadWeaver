@@ -1,0 +1,33 @@
+id = "roadweaver"
+name = "RoadWeaver"
+version = "2.3.4-26.3"
+description = "Village roads, bridges and optional tunnels during Overworld decoration."
+authors = ["shiroha233"]
+license = "MIT"
+homepage = "https://github.com/shiroha-233/RoadWeaver"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "334d6d20fe6c1506e7ada5fe46d6fba44fcc915a"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.module]]
+id = "survey"
+file = "crates/horizon-client/src/game.rs"
+name = "roadweaver_survey"
+source = "src/survey.rs"
+
+# The feature context sees only a 3x3 neighbourhood. The logical server
+# publishes its locator in LevelEvent.Load, before the first chunk loads.
+[[native.mixin]]
+id = "overworld"
+target = "horizon_client::game::native_hooks::base::Game<'_>::native_level_load"
+kind = "HEAD"
+helper = "src/bind.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "dimension", ty = "&str", value = "dimension" },
+]
