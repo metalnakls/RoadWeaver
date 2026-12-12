@@ -2,7 +2,9 @@ fn bind(game: &mut Game<'_>, dimension: &str) {
     if dimension != "minecraft:overworld" {
         return;
     }
-    let locator = if game.settings.mods.disabled.contains("roadweaver") {
+    let locator = if game.settings.mods.disabled.contains("roadweaver")
+        || (cfg!(mcr_mod = "country_roads") && game.on("country_roads"))
+    {
         None
     } else if game.dim.id() == dimension {
         game.end.locator()

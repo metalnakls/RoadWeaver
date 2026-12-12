@@ -40,3 +40,5 @@ Check the native hook in an isolated developer instance with
 test world compare neighboring chunks in reversed generation orders,
 check a village pair, river and ridge and verify terrain outside the
 planned corridor. Never use a player save for verification.
+
+When Country Roads is present and enabled, detach RoadWeaver’s network at level load. Reopen with Country Roads disabled to restore the RoadWeaver generator.
