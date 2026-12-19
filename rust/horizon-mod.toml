@@ -11,7 +11,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "bc1a144114008780a45596aee61880bbedf95a84"
+horizon = "8cc78c2d5e2d08f1fdccb6568f2346faa9d11ce6"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.module]]
