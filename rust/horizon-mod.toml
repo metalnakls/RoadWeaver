@@ -10,8 +10,8 @@ side = "both"
 capabilities = ["registries"]
 
 [native]
-game = "26.3"
-horizon = "8cc78c2d5e2d08f1fdccb6568f2346faa9d11ce6"
+game = "26.4.1"
+horizon = "fee36fb2fb4e739b55d0dca25876dc541b4a081c"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.module]]
